@@ -1,0 +1,230 @@
+/**
+ * InternMatch i18n / RTL-LTR layout
+ * Flexbox + logical properties — sidebar follows html[dir].
+ */
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--border, #e5e9e6);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(18, 48, 38, .05);
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.lang-switcher .lang-opt {
+  color: #697570;
+  text-decoration: none;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.lang-switcher .lang-opt:hover { color: var(--green-800, #0b6950); background: var(--green-50, #eff9f4); }
+.lang-switcher .lang-opt.is-active { color: var(--green-950, #063f32); }
+.lang-switcher .lang-sep { color: #c5cdc8; user-select: none; }
+.nav-actions .lang-switcher { margin-inline-end: 8px; }
+.app-header .lang-switcher { margin-inline-end: 10px; flex: 0 0 auto; }
+
+/* Typography */
+html[dir="rtl"] body {
+  font-family: "Tajawal", "Cairo", "DM Sans", Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .brand,
+html[dir="rtl"] .auth-card h2,
+html[dir="rtl"] .content-head h1,
+html[dir="rtl"] .hero h1 {
+  font-family: "Tajawal", "Cairo", "Manrope", Tahoma, sans-serif;
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] .hero h1 { line-height: 1.2; }
+html[dir="ltr"] body {
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   App shell: Flexbox mirrors with dir automatically
+   DOM: [sidebar][app-main]
+   LTR → sidebar LEFT | RTL → sidebar RIGHT
+   Do NOT use order / reverse grid-template (that double-flips).
+------------------------------------------------------------------- */
+.app-layout {
+  display: flex !important;
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 100vh;
+  /* kill any leftover grid track definitions */
+  grid-template-columns: none !important;
+}
+.sidebar {
+  flex: 0 0 250px;
+  width: 250px;
+  max-width: 250px;
+  order: 0 !important;
+}
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  order: 0 !important;
+}
+
+.side-link {
+  text-align: start !important;
+}
+
+/* Forms */
+html[dir="rtl"] input:not([type="email"]):not([type="url"]):not([type="tel"]):not([type="password"]),
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+}
+html[dir="ltr"] input,
+html[dir="ltr"] textarea,
+html[dir="ltr"] select {
+  text-align: left;
+}
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] .tech-ltr,
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] a[href^="http"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* Input icons — logical insets */
+.input-wrap .material-symbols-rounded {
+  inset-inline-start: 14px;
+  inset-inline-end: auto;
+  left: auto !important;
+  right: auto !important;
+}
+.input {
+  padding-inline-start: 43px;
+  padding-inline-end: 14px;
+}
+.input-wrap .password-toggle {
+  inset-inline-end: 8px;
+  inset-inline-start: auto;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Directional icons only */
+html[dir="rtl"] .icon-dir,
+html[dir="rtl"] .material-symbols-rounded.dir-flip {
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .hero-actions .btn-primary .material-symbols-rounded,
+html[dir="rtl"] .cta-band .btn .material-symbols-rounded,
+html[dir="rtl"] .content-head .btn-primary .material-symbols-rounded,
+html[dir="rtl"] .auth-card .btn-primary .material-symbols-rounded {
+  transform: scaleX(-1);
+}
+
+/* Tables / lists */
+html[dir="rtl"] .data-table th,
+html[dir="rtl"] .data-table td,
+html[dir="rtl"] .field label,
+html[dir="rtl"] .greeting,
+html[dir="rtl"] .user-meta,
+html[dir="rtl"] .metric,
+html[dir="rtl"] .benefit,
+html[dir="rtl"] .step-card {
+  text-align: start;
+}
+
+/* Decorative absolute positions that should mirror */
+html[dir="rtl"] .step-number {
+  inset-inline-end: 19px;
+  inset-inline-start: auto;
+  right: auto;
+  left: auto;
+}
+html[dir="rtl"] .save-btn {
+  inset-inline-start: 13px;
+  inset-inline-end: auto;
+  left: auto;
+  right: auto;
+}
+.ai-orb {
+  margin-inline-end: 18px;
+  margin-inline-start: 0;
+}
+
+/* Nav auto margins — logical */
+.nav { margin-inline-start: auto; margin-inline-end: 0; }
+.nav-actions { margin-inline-start: 4px; }
+.global-search { margin-inline-start: auto !important; margin-left: 0 !important; }
+.user-menu { margin-inline-start: 3px; margin-left: 0 !important; }
+.close-btn { margin-inline-start: auto; margin-left: 0 !important; }
+.mobile-nav-toggle { margin-inline-start: auto; margin-left: 0 !important; }
+.greeting { margin-inline-end: auto; }
+
+/* Search icon inside header */
+.global-search .material-symbols-rounded {
+  inset-inline-start: 14px;
+  inset-inline-end: auto;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Borders — logical */
+.hero-stat { border-inline-end: 1px solid rgba(255,255,255,.13); border-right: 0; }
+.hero-stat:last-child { border-inline-end: 0; }
+.benefit { border-inline-end: 1px solid rgba(255,255,255,.12); border-right: 0; }
+.benefit:last-child { border-inline-end: 0; }
+
+/* Auth split: keep form readable; panel side follows dir via flex if used */
+.auth-page {
+  direction: inherit;
+}
+
+@media (max-width: 1050px) {
+  .sidebar {
+    flex-basis: 210px;
+    width: 210px;
+    max-width: 210px;
+  }
+}
+
+@media (max-width: 820px) {
+  .app-layout {
+    display: block !important;
+  }
+  .sidebar {
+    position: fixed !important;
+    z-index: 50;
+    inset-inline: 0 !important;
+    inset-block-end: 0;
+    inset-block-start: auto;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0;
+    top: auto;
+    width: auto !important;
+    max-width: none !important;
+    flex-basis: auto;
+    height: 68px;
+    padding: 8px 10px;
+    overflow: hidden;
+    order: unset !important;
+  }
+  .app-main {
+    order: unset !important;
+    padding-bottom: 78px;
+  }
+  .side-nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
